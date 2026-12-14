@@ -1,0 +1,54 @@
+ticket_system/
+├── config/
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py          (TEMPLATES['DIRS'] + STATICFILES_DIRS + INSTALLED_APPS)
+│   ├── urls.py
+│   └── wsgi.py
+├── events/
+│   ├── migrations/
+│   ├── templates/
+│   │   └── events/
+│   │       ├── event_detail.html
+│   │       └── event_list.html
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py            (Category + Event with ForeignKey SET_NULL & related_name='events')
+│   ├── tests.py
+│   ├── urls.py              (EventListView.as_view(), EventDetailView.as_view())
+│   └── views.py             (CBV: ListView with select_related('category') & DetailView)
+├── orders/
+│   ├── migrations/
+│   ├── templates/
+│   │   └── orders/
+│   │       ├── order_form.html
+│   │       └── order_success.html
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py             (OrderForm ModelForm + clean_quantity custom validation)
+│   ├── models.py            (Order with ForeignKey -> Event)
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py             (FBV: create_order with commit=False, stock deduction & PRG redirect)
+├── payments/
+│   ├── migrations/
+│   ├── templates/
+│   │   └── payments/
+│   │       └── checkout.html
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py            (Payment with OneToOneField -> Order)
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+├── static/
+│   └── css/
+│       └── style.css
+├── templates/
+│   └── base.html
+├── .gitignore
+├── requirements.txt
+└── manage.py
